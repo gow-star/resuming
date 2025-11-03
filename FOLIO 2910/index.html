@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gowthami Vijayakumar | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080a1a;
+  --card: #10142a;
+  --accent1: #7c5cff;
+  --accent2: #4de0ff;
+  --text: #e6f0ff;
+  --muted: #9aa7bf;
+  --radius: 18px;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* floating particles */
+canvas#bgCanvas {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  z-index:-1;
+}
+
+/* layout */
+.container {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+}
+@media(max-width:900px) {
+  .container {grid-template-columns: 1fr;}
+}
+
+/* sidebar */
+.sidebar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding: 25px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.sidebar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--accent1);
+  box-shadow: 0 0 20px rgba(124,92,255,0.4);
+}
+.sidebar h1 {margin: 15px 0 5px; font-size: 1.3rem;}
+.sidebar p.title {color: var(--muted); font-weight: 600; font-size: 0.95rem;}
+.sidebar .about {margin-top: 15px; color: var(--muted); font-size: 0.9rem;}
+
+/* skill rings */
+.skills {
+  margin-top: 25px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(100px,1fr));
+  gap: 18px;
+  justify-items:center;
+}
+.skill {
+  position: relative;
+  width: 100px;
+  height: 100px;
+}
+.skill svg {
+  transform: rotate(-90deg);
+  width: 100px;
+  height: 100px;
+}
+.skill circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform: translate(5px,5px);
+}
+.skill circle.bg {
+  stroke: rgba(255,255,255,0.1);
+}
+.skill circle.progress {
+  stroke: url(#grad);
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1.5s ease;
+}
+.skill.visible circle.progress {
+  stroke-dashoffset: var(--offset);
+}
+.skill .label {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  text-align:center;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+.skill .label span {
+  display:block;
+  font-weight:700;
+  font-size:0.9rem;
+  color: var(--accent2);
+}
+
+/* contact */
+.contact {
+  margin-top: 25px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.contact a {
+  color: var(--accent2);
+  text-decoration: none;
+}
+
+/* main */
+main {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 25px;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.05);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+section {margin-bottom: 40px;}
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg,var(--accent1),var(--accent2));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+p.muted {color: var(--muted); font-size: 0.9rem;}
+
+/* projects */
+.projects {
+  display:grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+.project {
+  background: linear-gradient(145deg, rgba(124,92,255,0.05), rgba(77,224,255,0.05));
+  border-radius:14px;
+  padding:15px;
+  border:1px solid rgba(255,255,255,0.05);
+  opacity:0;
+  transform: translateY(20px);
+  transition: all .8s ease;
+}
+.project.visible {
+  opacity:1; transform:none;
+}
+.project h3{margin:10px 0 5px;font-size:1rem;}
+.project p{color:var(--muted);font-size:0.85rem;}
+.project a {
+  display:inline-block;
+  margin-top:8px;
+  padding:8px 10px;
+  border-radius:10px;
+  text-decoration:none;
+  font-size:0.85rem;
+  font-weight:600;
+  color:var(--text);
+  background:linear-gradient(90deg,var(--accent1),var(--accent2));
+  transition: transform .2s;
+}
+.project a:hover {transform:scale(1.05);}
+
+/* footer */
+footer {text-align:center;color:var(--muted);font-size:0.85rem;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="container">
+  <aside class="sidebar">
+    <img src="im/pic1.jpg" alt="Gowthami Vijayakumar" onerror="this.src='https://via.placeholder.com/120x120.png?text=GV'">
+    <h1>Gowthami Vijayakumar</h1>
+    <p class="title">Web Developer | Python Full-Stack Developer & Designer</p>
+    <p class="about">Graduate in Computer Science Engineering (2016). I build modern, responsive websites and full-stack apps with clean design and strong backend logic.</p>
+    
+    <div class="skills" id="skills">
+      <!-- gradients -->
+      <svg width="0" height="0">
+        <defs>
+          <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7c5cff"/>
+            <stop offset="100%" stop-color="#4de0ff"/>
+          </linearGradient>
+        </defs>
+      </svg>
+
+      <div class="skill" data-percent="95" data-name="HTML">
+        <svg><circle class="bg" cx="45" cy="45" r="45"/><circle class="progress" cx="45" cy="45" r="45"/></svg>
+        <div class="label"><span>HTML</span>95%</div>
+      </div>
+
+      <div class="skill" data-percent="92" data-name="CSS">
+        <svg><circle class="bg" cx="45" cy="45" r="45"/><circle class="progress" cx="45" cy="45" r="45"/></svg>
+        <div class="label"><span>CSS</span>92%</div>
+      </div>
+
+      <div class="skill" data-percent="88" data-name="JavaScript">
+        <svg><circle class="bg" cx="45" cy="45" r="45"/><circle class="progress" cx="45" cy="45" r="45"/></svg>
+        <div class="label"><span>JS</span>88%</div>
+      </div>
+
+      <div class="skill" data-percent="85" data-name="Python">
+        <svg><circle class="bg" cx="45" cy="45" r="45"/><circle class="progress" cx="45" cy="45" r="45"/></svg>
+        <div class="label"><span>Python</span>85%</div>
+      </div>
+
+      <div class="skill" data-percent="80" data-name="Django">
+        <svg><circle class="bg" cx="45" cy="45" r="45"/><circle class="progress" cx="45" cy="45" r="45"/></svg>
+        <div class="label"><span>Django</span>80%</div>
+      </div>
+
+      <div class="skill" data-percent="75" data-name="XAMPP">
+        <svg><circle class="bg" cx="45" cy="45" r="45"/><circle class="progress" cx="45" cy="45" r="45"/></svg>
+        <div class="label"><span>XAMPP</span>75%</div>
+      </div>
+    </div>
+
+    <div class="contact">
+      <p>Email:</p>
+      <a href="mailto:gowthamijagan1@gmail.com">gowthamijagan1@gmail.com</a>
+    </div>
+  </aside>
+
+  <main>
+    <section>
+      <h2>Hello — I'm Gowthami 👋</h2>
+      <p class="muted">A passionate web developer and designer who loves creating sleek, animated, and functional interfaces using HTML, CSS, JS, Python, and Django.</p>
+    </section>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <div class="projects">
+        <div class="project">
+          <h3>Furniture Website</h3>
+          <p>Static responsive furniture showcase built with HTML, CSS, JS.</p>
+          <a href="https://zingy-gingersnap-ec663c.netlify.app/" target="_blank">View Project</a>
+        </div>
+
+        <div class="project">
+          <h3>Payslip Website</h3>
+          <p>Payslip generator UI with login page and print feature.</p>
+          <a href="https://gow-star.github.io/payslip/payslip/login.html" target="_blank">View Project</a>
+        </div>
+
+        <div class="project">
+          <h3>GroHome E-commerce</h3>
+          <p>Front-end e-commerce design built with HTML, CSS, JS.</p>
+          <a href="https://gow-star.github.io/eccomerce-project/ECCOMERCE%20PROJECT/grohome.html" target="_blank">View Project</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience & Education</h2>
+      <p class="muted">Worked on multiple front-end and full-stack projects with Django and Python.  
+      <br>Graduated in Computer Science Engineering (2016).</p>
+    </section>
+
+    <footer>
+      © 2025 Gowthami Vijayakumar — Crafted with 💜 & Code
+    </footer>
+  </main>
+</div>
+
+<script>
+// ---- Floating background particles ----
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+let particles = [];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+window.addEventListener('resize',resize);resize();
+for(let i=0;i<60;i++){
+  particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+0.5,s:Math.random()*0.8+0.2});
+}
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='rgba(124,92,255,0.3)';
+  particles.forEach(p=>{
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fill();
+    p.y += p.s;
+    if(p.y>canvas.height) p.y=0;
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// ---- Animated circular skill rings ----
+const skills = document.querySelectorAll('.skill');
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const el=e.target;
+      const percent=el.dataset.percent;
+      const circle=el.querySelector('.progress');
+      const offset = 283 - (283 * percent / 100);
+      circle.style.setProperty('--offset', offset);
+      el.classList.add('visible');
+    }
+  });
+},{threshold:0.3});
+skills.forEach(s=>observer.observe(s));
+
+// ---- Reveal project cards ----
+const projects = document.querySelectorAll('.project');
+const projObs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{thresahold:0.2});
+projects.forEach(p=>projObs.observe(p));
+</script>
+</body>
+</html>
